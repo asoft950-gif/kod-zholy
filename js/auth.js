@@ -285,8 +285,13 @@
   }
 
   A.ready = new Promise((r) => (readyResolve = r));
-  init().finally(() => {
+  /* Supabase баяу/жауап бермесе де бет қатып қалмасын: 6 секундтан соң «тексеру аяқталды» деп санаймыз,
+     ал init фонда жалғасады (профиль келсе emit() бетті жаңартады). */
+  const settle = () => {
+    if (A.settled) return;
     A.settled = true;
     readyResolve();
-  });
+  };
+  setTimeout(settle, 6000);
+  init().finally(settle);
 })();
