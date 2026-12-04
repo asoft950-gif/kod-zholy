@@ -10,6 +10,8 @@
 - Құпиялар (кілттер, токендер, пароль) репоға ешқашан жазылмайды. Supabase/Vercel-ге жазу рұқсаты жоқ: SQL-ды иесі қолмен іске қосады (`supabase/*.sql`, `SUPABASE.md`).
 - Commit соңына: `Co-Authored-By: Claude <noreply@anthropic.com>`.
 
+- Supabase («botakod», ұйым «Tarih Bilim Banki») аккаунтына иесі **GitHub арқылы** кірген (email/парольмен емес). Жоба `owqamfxdnckpuhodnhqg`; тегін тарифте 7 күн белсенділік болмаса тоқтайды, сондықтан `api/keepalive.js` (Vercel cron) күн сайын сұрау жібереді.
+
 ## Құрылым
 - `index.html` + `js/*.js` (hash-router, `KZ.*` ғаламдық нысаны), `style.css`, `sw.js` (service worker: жаңа JS файл `index.html`-ге де, `sw.js` SHELL тізіміне де қосылады; pre-commit hook SW нұсқасын жаңартады).
 - i18n: `KZ.t("қазақша мәтін")`; орысша аудармалар `js/i18n/ru.js` (жаңа кілттерді «Қатенің мәтіні: %s» алдына қос).
